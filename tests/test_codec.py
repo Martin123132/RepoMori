@@ -3261,6 +3261,27 @@ class RepoMoriCodecTests(unittest.TestCase):
         self.assertIn("does not tag, publish, upload", first_tester)
         self.assertNotIn("open-source software", first_tester)
 
+    def test_mcp_setup_documents_agent_onboarding_flow(self) -> None:
+        repo_root = Path(__file__).resolve().parents[1]
+        mcp_setup = (repo_root / "docs" / "mcp-setup.md").read_text(encoding="utf-8")
+        agent_protocol = (repo_root / "docs" / "agent-protocol.md").read_text(encoding="utf-8")
+
+        self.assertIn("## Recommended Agent Startup Path", mcp_setup)
+        self.assertIn("init` and `memory", mcp_setup)
+        self.assertIn("repomori_schema_list", mcp_setup)
+        self.assertIn("repomori_compat_check", mcp_setup)
+        self.assertIn("repomori_brief_build", mcp_setup)
+        self.assertIn("repomori_context_build", mcp_setup)
+        self.assertIn("repomori_file_get", mcp_setup)
+        self.assertIn("D:\\...", mcp_setup)
+        self.assertIn(".repomori-*", mcp_setup)
+        self.assertIn("does not call a model provider", mcp_setup)
+        self.assertIn("network service", mcp_setup)
+        self.assertIn("## Minimal Tool Calls", mcp_setup)
+        self.assertIn("repomori.context.v1", mcp_setup)
+        self.assertIn("isError: true", mcp_setup)
+        self.assertIn("[MCP setup](mcp-setup.md)", agent_protocol)
+
     def test_run_release_health_bundle(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / "release-health"

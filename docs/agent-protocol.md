@@ -79,6 +79,9 @@ Start the MCP bridge:
 python -m repomori mcp --config D:\Dev\RepoMori\repomori.toml
 ```
 
+For a practical MCP client startup sequence and copyable tool-call smoke tests,
+see [MCP setup](mcp-setup.md).
+
 Minimal client configuration:
 
 ```json

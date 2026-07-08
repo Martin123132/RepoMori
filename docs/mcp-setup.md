@@ -2,6 +2,24 @@
 
 RepoMori includes a dependency-free MCP stdio bridge. It exposes local repository memory tools without calling an AI model, network service, or provider API.
 
+## Recommended Agent Startup Path
+
+Use this sequence when connecting a new MCP-capable agent to a RepoMori-backed
+repository:
+
+1. Prepare local state with `init` and `memory`.
+2. Start the MCP server from the configured checkout.
+3. Call `repomori_schema_list` to confirm the bridge and schema catalog.
+4. Call `repomori_compat_check` against the snapshot directory.
+5. Call `repomori_brief_build` for the compact current-state summary.
+6. Call `repomori_context_build` for the specific task question.
+7. Call `repomori_file_get` only when exact source text is needed.
+
+Keep packs, handoffs, logs, and generated reports on `D:\...` paths or hidden
+`.repomori-*` directories. RepoMori's MCP bridge is local-only; the client may
+be an AI application, but RepoMori itself does not call a model provider or
+network service.
+
 ## Start The Server
 
 ```powershell
@@ -105,3 +123,35 @@ $compat | python -m repomori mcp --config D:\Dev\RepoMori\repomori.toml
 
 The first command returns `repomori.mcp.tools.v1`; the compat call returns
 `repomori.compat.v1` inside `structuredContent`.
+
+## Minimal Tool Calls
+
+Use these examples to check that an agent can consume the same local state a
+human would inspect from the CLI:
+
+```powershell
+$schema = '{"jsonrpc":"2.0","id":"schema","method":"tools/call","params":{"name":"repomori_schema_list","arguments":{}}}'
+$schema | python -m repomori mcp --config D:\Dev\RepoMori\repomori.toml
+
+$brief = '{"jsonrpc":"2.0","id":"brief","method":"tools/call","params":{"name":"repomori_brief_build","arguments":{"timeline_limit":5}}}'
+$brief | python -m repomori mcp --config D:\Dev\RepoMori\repomori.toml
+
+$context = '{"jsonrpc":"2.0","id":"context","method":"tools/call","params":{"name":"repomori_context_build","arguments":{"question":"where is storage handled?","max_files":5,"snippet_lines":12}}}'
+$context | python -m repomori mcp --config D:\Dev\RepoMori\repomori.toml
+
+$file = '{"jsonrpc":"2.0","id":"file","method":"tools/call","params":{"name":"repomori_file_get","arguments":{"path":"repomori/codec.py"}}}'
+$file | python -m repomori mcp --config D:\Dev\RepoMori\repomori.toml
+```
+
+Expected result shapes:
+
+- `repomori_schema_list` returns `repomori.schema.catalog.v1`.
+- `repomori_brief_build` returns a compact timeline brief.
+- `repomori_context_build` returns `repomori.context.v1` with ranked sources,
+  line-numbered snippets, and a source manifest.
+- `repomori_file_get` returns exact file content when it can decode the file,
+  plus base64 for byte-accurate recovery.
+
+If a tool returns `isError: true`, treat it as an application-level RepoMori
+failure such as a missing pack or unhealthy snapshot directory. JSON-RPC errors
+are reserved for invalid MCP protocol requests or unknown tools.
