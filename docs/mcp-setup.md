@@ -20,6 +20,28 @@ Keep packs, handoffs, logs, and generated reports on `D:\...` paths or hidden
 be an AI application, but RepoMori itself does not call a model provider or
 network service.
 
+## OpenAI Prompt Caching Note
+
+RepoMori does not call OpenAI APIs, but agents that use RepoMori output with
+OpenAI models should keep the model-facing prompt layout cache-friendly:
+
+- put stable system/developer instructions, tool definitions, schemas, and
+  reusable RepoMori method guidance first;
+- keep dynamic or volatile user questions, latest command output, fresh diffs,
+  and exact source snippets near the end;
+- avoid rewriting the early prefix between turns unless the agent really needs a
+  new policy or tool set;
+- prefer stable tool definitions plus per-turn tool selection over changing the
+  whole tool list;
+- monitor `usage.prompt_tokens_details.cached_tokens` in OpenAI responses when
+  measuring cost and latency.
+
+OpenAI prompt caching is automatic for eligible requests, but exact prefix
+stability matters. Design prompts so the repeated prefix can reach at least
+1024 tokens, and remember that cache hits are counted in 128-token increments.
+Use `prompt_cache_key` consistently when a client sends many requests that share
+the same long prefix.
+
 ## Start The Server
 
 ```powershell
