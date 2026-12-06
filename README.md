@@ -19,9 +19,8 @@ The first version is deliberately local and dependency-light:
 - Language, import, symbol, heading, and top-term indexes.
 - Exact source recovery when the machine summary is not enough.
 
-Latest published release: [v0.2.0](https://github.com/Martin123132/RepoMori/releases/tag/v0.2.0).
-Version 0.2.1 is an unpublished draft; see the
-[0.2.1 validation record](docs/releases/0.2.1-validation.md).
+Latest published release: [v0.2.1](https://github.com/Martin123132/RepoMori/releases/tag/v0.2.1).
+See the [0.2.1 validation record](docs/releases/0.2.1-validation.md).
 
 ## License
 
@@ -55,7 +54,7 @@ Install the latest published wheel directly from GitHub:
 ```powershell
 python -m venv D:\Dev\repomori-venv
 D:\Dev\repomori-venv\Scripts\python -m pip install `
-  https://github.com/Martin123132/RepoMori/releases/download/v0.2.0/repomori-0.2.0-py3-none-any.whl
+  https://github.com/Martin123132/RepoMori/releases/download/v0.2.1/repomori-0.2.1-py3-none-any.whl
 D:\Dev\repomori-venv\Scripts\python -m repomori --help
 D:\Dev\repomori-venv\Scripts\python -m repomori demo --out D:\Dev\repomori-demo --force --json
 ```

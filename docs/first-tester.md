@@ -15,13 +15,12 @@ assumptions without sharing secrets or private source.
 
 ## Option A: Install The Published Release
 
-Use the public v0.2.0 wheel. The v0.2.1 candidate remains an unpublished
-draft; use the checkout route below for unreleased source.
+Use the public v0.2.1 wheel. Use the checkout route below for unreleased source.
 
 ```powershell
 python -m venv D:\Dev\repomori-test-venv
 D:\Dev\repomori-test-venv\Scripts\python -m pip install `
-  https://github.com/Martin123132/RepoMori/releases/download/v0.2.0/repomori-0.2.0-py3-none-any.whl
+  https://github.com/Martin123132/RepoMori/releases/download/v0.2.1/repomori-0.2.1-py3-none-any.whl
 D:\Dev\repomori-test-venv\Scripts\python -m repomori --help
 ```
 
