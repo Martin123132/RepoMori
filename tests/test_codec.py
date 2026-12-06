@@ -1695,8 +1695,13 @@ class RepoMoriCodecTests(unittest.TestCase):
         self.assertIn("default: 0.2.1", workflow)
         self.assertIn("# RepoMori 0.2.1", release_notes)
         self.assertIn("Status: final release notes prepared.", release_notes)
-        self.assertIn("Release record: [`v0.2.1`", readme)
-        self.assertNotIn("Latest release:", readme)
+        public_wheel = "/releases/download/v0.2.0/repomori-0.2.0-py3-none-any.whl"
+        tester_doc = (repo_root / "docs/first-tester.md").read_text(encoding="utf-8")
+        for public_install_doc in (readme, tester_doc):
+            self.assertIn(public_wheel, public_install_doc)
+            self.assertNotIn("/releases/download/v0.2.1/", public_install_doc)
+        self.assertIn("Version 0.2.1 is an unpublished draft", readme)
+        self.assertIn("docs/releases/0.2.1-validation.md", readme)
         self.assertIn("workflow_dispatch", workflow)
         self.assertIn("v*", workflow)
         self.assertIn("release_policy", workflow)
